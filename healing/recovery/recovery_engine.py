@@ -15,6 +15,7 @@ from pipeline.evaluation import evaluate_model
 from pipeline.schema_validation import validate_schema
 
 from healing.recovery.repair_executor import RepairExecutor
+from healing.recovery.rollback_manager import RollbackManager
 from healing.approval.approval_store import current_source_revision
 from copy import deepcopy
 
@@ -30,6 +31,7 @@ class RecoveryEngine:
         self.source_revision_provider = (
             source_revision_provider or current_source_revision
         )
+        self._failed_artifact_transactions = []
 
         with open("configs/pipeline.yaml", "r") as f:
             self.pipeline_config = yaml.safe_load(f)
@@ -255,6 +257,8 @@ class RecoveryEngine:
             })
             return self._finish(result, start)
 
+        artifact_transaction = None
+
         try:
             # --------------------------------------------
             # 2. Load clean data and configuration.
@@ -390,6 +394,11 @@ class RecoveryEngine:
             model_path = output_dir / "model.joblib"
             metrics_path = output_dir / "metrics.json"
 
+            artifact_transaction = RollbackManager(
+                [model_path, metrics_path]
+            )
+            artifact_transaction.begin()
+
             joblib.dump(model, model_path)
 
             # --------------------------------------------
@@ -439,6 +448,9 @@ class RecoveryEngine:
             ) as f:
                 json.dump(metrics, f, indent=2)
 
+            artifact_transaction.commit()
+            artifact_transaction = None
+
             result.update({
                 "status": "recovered",
                 "metrics": metrics,
@@ -452,6 +464,18 @@ class RecoveryEngine:
             })
 
         except Exception as exc:
+            if artifact_transaction is not None:
+                try:
+                    artifact_transaction.rollback()
+                except Exception as rollback_exc:
+                    self._failed_artifact_transactions.append(
+                        artifact_transaction
+                    )
+                    result["rollback_error_type"] = type(
+                        rollback_exc
+                    ).__name__
+                    result["rollback_error"] = str(rollback_exc)
+
             result.update({
                 "status": "failed",
                 "error_type": type(exc).__name__,
