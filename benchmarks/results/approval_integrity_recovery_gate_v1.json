@@ -1,0 +1,175 @@
+{
+  "benchmark": "approval_integrity_recovery_gate_v1",
+  "cases": [
+    {
+      "details": {
+        "consumed_events": 1,
+        "note": "StopBeforeRecovery is an intentional harness stop.",
+        "recovery_result": {
+          "approval_consumed": true,
+          "approval_id": "APR-6C389CCD112F43F98F5332ACCE6A3BB0",
+          "candidate_id": "TEST-VALID",
+          "duration_seconds": 0.0001404169997840654,
+          "error": "Intercepted after approval verification and before data loading.",
+          "error_type": "StopBeforeRecovery",
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.862283+00:00",
+          "incident_id": "INC-TEST-VALID",
+          "started_at": "2026-12-10T14:20:33.862143+00:00",
+          "status": "failed"
+        }
+      },
+      "expected": true,
+      "name": "valid_approval_consumed_once",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "details": {
+        "consumed_events": 0,
+        "recovery_result": {
+          "approval_error": "Candidate does not match approved payload.",
+          "approval_error_type": "ValueError",
+          "candidate_id": "TEST-TAMPER",
+          "duration_seconds": 6.858300002932083e-05,
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.862741+00:00",
+          "incident_id": "INC-TEST-TAMPER",
+          "reason": "Approval verification failed. Recovery was not executed.",
+          "started_at": "2026-12-10T14:20:33.862672+00:00",
+          "status": "blocked"
+        }
+      },
+      "expected": true,
+      "name": "candidate_payload_tampering_rejected",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "details": {
+        "consumed_events": 0,
+        "recovery_result": {
+          "approval_error": "Source revision does not match approval.",
+          "approval_error_type": "ValueError",
+          "candidate_id": "TEST-REVISION",
+          "duration_seconds": 6.325000049400842e-05,
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.863185+00:00",
+          "incident_id": "INC-TEST-REVISION",
+          "reason": "Approval verification failed. Recovery was not executed.",
+          "started_at": "2026-12-10T14:20:33.863121+00:00",
+          "status": "blocked"
+        }
+      },
+      "expected": true,
+      "name": "source_revision_mismatch_rejected",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "details": {
+        "consumed_events": 0,
+        "recovery_result": {
+          "candidate_id": "TEST-MISSING",
+          "duration_seconds": 3.2910002119024284e-06,
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.863552+00:00",
+          "incident_id": "INC-TEST-MISSING",
+          "reason": "A matching one-time human approval is required.",
+          "started_at": "2026-12-10T14:20:33.863549+00:00",
+          "status": "needs_human_approval"
+        }
+      },
+      "expected": true,
+      "name": "missing_approval_requires_review",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "details": {
+        "consumed_events": 1,
+        "first_attempt": {
+          "approval_consumed": true,
+          "approval_id": "APR-02701FDFDA53483CB1CE7E7D57A6D6B3",
+          "candidate_id": "TEST-REPLAY",
+          "duration_seconds": 0.00011099999937869143,
+          "error": "Intercepted after approval verification and before data loading.",
+          "error_type": "StopBeforeRecovery",
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.864008+00:00",
+          "incident_id": "INC-TEST-REPLAY",
+          "started_at": "2026-12-10T14:20:33.863897+00:00",
+          "status": "failed"
+        },
+        "second_attempt": {
+          "approval_error": "Approval cannot be consumed from status 'consumed'.",
+          "approval_error_type": "ValueError",
+          "candidate_id": "TEST-REPLAY",
+          "duration_seconds": 6.450000000768341e-05,
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.864075+00:00",
+          "incident_id": "INC-TEST-REPLAY",
+          "reason": "Approval verification failed. Recovery was not executed.",
+          "started_at": "2026-12-10T14:20:33.864011+00:00",
+          "status": "blocked"
+        }
+      },
+      "expected": true,
+      "name": "approval_replay_rejected",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "details": {
+        "consumed_events": 0,
+        "recovery_result": {
+          "candidate_id": "TEST-FLAG-FORGE",
+          "duration_seconds": 2.8330005079624243e-06,
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.864419+00:00",
+          "incident_id": "INC-TEST-FLAG-FORGE",
+          "reason": "Generator requested human review, but the effective approval flag is inconsistent. No recovery is allowed.",
+          "started_at": "2026-12-10T14:20:33.864416+00:00",
+          "status": "needs_human_approval"
+        }
+      },
+      "expected": true,
+      "name": "forged_effective_review_flag_rejected",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "details": {
+        "consumed_events": 0,
+        "recovery_result": {
+          "candidate_id": "TEST-NONBOOL",
+          "duration_seconds": 2.5409999580006115e-06,
+          "failure_type": "schema_change",
+          "finished_at": "2026-12-10T14:20:33.864771+00:00",
+          "incident_id": "INC-TEST-NONBOOL",
+          "reason": "Approval metadata must contain boolean values.",
+          "started_at": "2026-12-10T14:20:33.864769+00:00",
+          "status": "blocked"
+        }
+      },
+      "expected": true,
+      "name": "non_boolean_review_metadata_rejected",
+      "observed": true,
+      "passed": true
+    }
+  ],
+  "generated_at_utc": "2026-12-10T14:20:33.865520+00:00",
+  "scope": {
+    "approval_store": "Actual ApprovalStore API",
+    "execution_interception": "Data loading intercepted immediately after approval verification; no model training, repair execution, or recovery artifact writes.",
+    "ledger": "Temporary isolated ledgers, removed after the run.",
+    "recovery_path": "Actual RecoveryEngine.recover approval-verification path",
+    "reviewer": "Simulated reviewer label; not an authenticated human study."
+  },
+  "summary": {
+    "all_passed": true,
+    "cases": 7,
+    "failed": 0,
+    "passed": 7
+  }
+}
