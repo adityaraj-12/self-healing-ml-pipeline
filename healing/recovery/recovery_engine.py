@@ -15,12 +15,21 @@ from pipeline.evaluation import evaluate_model
 from pipeline.schema_validation import validate_schema
 
 from healing.recovery.repair_executor import RepairExecutor
+from healing.approval.approval_store import current_source_revision
 from copy import deepcopy
 
 class RecoveryEngine:
 
-    def __init__(self):
+    def __init__(
+        self,
+        approval_store=None,
+        source_revision_provider=None,
+    ):
         self.executor = RepairExecutor()
+        self.approval_store = approval_store
+        self.source_revision_provider = (
+            source_revision_provider or current_source_revision
+        )
 
         with open("configs/pipeline.yaml", "r") as f:
             self.pipeline_config = yaml.safe_load(f)
@@ -28,36 +37,32 @@ class RecoveryEngine:
         with open("configs/failures.yaml", "r") as f:
             self.failure_config = yaml.safe_load(f)
 
-    def assess_recovery_eligibility(
-        self, incident, candidate, validation_report
+    def _assess_recovery_eligibility(
+        self,
+        incident,
+        candidate,
+        validation_report,
+        *,
+        approval_consumed=False,
     ):
-        """Assess recovery eligibility without executing or modifying anything."""
+        """Apply non-bypassable recovery and review requirements."""
 
         if candidate.get("incident_id") != incident.incident_id:
             return {
                 "eligible": False,
                 "status": "blocked",
-                "reason": (
-                    "Candidate incident_id does not match "
-                    "the recovery incident."
-                ),
+                "reason": "Candidate incident_id does not match the recovery incident.",
             }
 
         if (
-            validation_report.get("candidate_id")
-            != candidate.get("candidate_id")
-            or validation_report.get("incident_id")
-            != incident.incident_id
-            or validation_report.get("failure_type")
-            != candidate.get("failure_type")
+            validation_report.get("candidate_id") != candidate.get("candidate_id")
+            or validation_report.get("incident_id") != incident.incident_id
+            or validation_report.get("failure_type") != candidate.get("failure_type")
         ):
             return {
                 "eligible": False,
                 "status": "blocked",
-                "reason": (
-                    "Validation report does not match "
-                    "the candidate and incident."
-                ),
+                "reason": "Validation report does not match the candidate and incident.",
             }
 
         failure_type = incident.failure_type
@@ -69,36 +74,107 @@ class RecoveryEngine:
                 "reason": "Failure type mismatch.",
             }
 
-        if (
-            validation_report.get("status") == "needs_human_approval"
-            or candidate.get("requires_human_approval", False)
-            or failure_type == "dependency_error"
+        generator_review = candidate.get(
+            "generator_requests_human_review", False
+        )
+        policy_review = candidate.get(
+            "policy_requires_human_approval", False
+        )
+        effective_review = candidate.get(
+            "requires_human_approval", False
+        )
+
+        if not all(
+            isinstance(value, bool)
+            for value in (
+                generator_review,
+                policy_review,
+                effective_review,
+            )
         ):
             return {
                 "eligible": False,
-                "status": "needs_human_approval",
-                "reason": (
-                    "Human approval is required. "
-                    "No repair has been applied."
-                ),
+                "status": "blocked",
+                "reason": "Approval metadata must contain boolean values.",
             }
 
-        if validation_report.get("status") != "passed":
+        validation_status = validation_report.get("status")
+
+        # A validator review decision is non-waivable by this approval workflow.
+        if validation_status == "needs_human_approval":
+            return {
+                "eligible": False,
+                "status": "needs_human_approval",
+                "reason": "The validator requires human review. Approval cannot override it.",
+            }
+
+        # Failed or rejected validation cannot be rescued by an approval record.
+        if validation_status != "passed":
             return {
                 "eligible": False,
                 "status": "blocked",
-                "reason": (
-                    "Candidate did not pass sandbox validation."
-                ),
+                "reason": "Candidate did not pass sandbox validation.",
+            }
+
+        # Mandatory system policy and dependency restrictions are non-waivable.
+        if policy_review or failure_type == "dependency_error":
+            return {
+                "eligible": False,
+                "status": "needs_human_approval",
+                "reason": "Mandatory system policy requires human review.",
+            }
+
+        if generator_review:
+            if not effective_review:
+                return {
+                    "eligible": False,
+                    "status": "needs_human_approval",
+                    "reason": (
+                        "Generator requested human review, but the effective "
+                        "approval flag is inconsistent. No recovery is allowed."
+                    ),
+                }
+
+            if not approval_consumed:
+                return {
+                    "eligible": False,
+                    "status": "needs_human_approval",
+                    "reason": "A matching one-time human approval is required.",
+                }
+
+        elif effective_review:
+            # Legacy or unexplained review flags are not silently released.
+            return {
+                "eligible": False,
+                "status": "needs_human_approval",
+                "reason": "Human review is required but no releasable generator signal exists.",
             }
 
         return {
             "eligible": True,
             "status": "eligible",
-            "reason": "Candidate passed the recovery eligibility checks.",
+            "reason": "Candidate passed recovery eligibility checks.",
         }
 
-    def recover(self, incident, candidate, validation_report):
+    def assess_recovery_eligibility(
+        self, incident, candidate, validation_report
+    ):
+        """Read-only eligibility check; never assumes an approval was consumed."""
+        return self._assess_recovery_eligibility(
+            incident,
+            candidate,
+            validation_report,
+            approval_consumed=False,
+        )
+
+    def recover(
+        self,
+        incident,
+        candidate,
+        validation_report,
+        approval_id=None,
+    ):
+
         start = perf_counter()
 
         result = {
@@ -110,9 +186,67 @@ class RecoveryEngine:
             ).isoformat(),
         }
 
-        eligibility = self.assess_recovery_eligibility(
-            incident, candidate, validation_report
+        # First assess all non-waivable conditions without consuming anything.
+        eligibility = self._assess_recovery_eligibility(
+            incident,
+            candidate,
+            validation_report,
+            approval_consumed=False,
         )
+
+        approval_consumed = False
+        releasable_generator_review = (
+            candidate.get("generator_requests_human_review") is True
+            and candidate.get("policy_requires_human_approval") is False
+            and candidate.get("requires_human_approval") is True
+            and incident.failure_type != "dependency_error"
+            and validation_report.get("status") == "passed"
+        )
+
+        if (
+            not eligibility["eligible"]
+            and eligibility["status"] == "needs_human_approval"
+            and releasable_generator_review
+            and approval_id is not None
+        ):
+            if self.approval_store is None:
+                result.update({
+                    "status": "blocked",
+                    "reason": "Approval store is not configured.",
+                })
+                return self._finish(result, start)
+
+            try:
+                source_revision = self.source_revision_provider()
+
+                self.approval_store.consume_approval(
+                    approval_id,
+                    candidate,
+                    source_revision,
+                )
+
+                approval_consumed = True
+                result["approval_id"] = approval_id
+                result["approval_consumed"] = True
+
+                eligibility = self._assess_recovery_eligibility(
+                    incident,
+                    candidate,
+                    validation_report,
+                    approval_consumed=True,
+                )
+
+            except Exception as exc:
+                result.update({
+                    "status": "blocked",
+                    "reason": (
+                        "Approval verification failed. "
+                        "Recovery was not executed."
+                    ),
+                    "approval_error_type": type(exc).__name__,
+                    "approval_error": str(exc),
+                })
+                return self._finish(result, start)
 
         if not eligibility["eligible"]:
             result.update({

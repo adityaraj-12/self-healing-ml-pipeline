@@ -22,6 +22,8 @@ class RepairCandidate:
     risks: list[str]
 
     requires_human_approval: bool
+    generator_requests_human_review: bool = False
+    policy_requires_human_approval: bool = False
     status: str = "proposed"
     generator: str = "rule_based"
 
@@ -30,6 +32,23 @@ class RepairCandidate:
 
     @classmethod
     def create(cls, incident, plan):
+        generator_requested = plan.get(
+            "generator_requests_human_review",
+            plan["requires_human_approval"],
+        )
+        policy_requested = plan.get(
+            "policy_requires_human_approval", False
+        )
+
+        if not isinstance(generator_requested, bool):
+            raise ValueError(
+                "Generator review request must be a boolean."
+            )
+        if not isinstance(policy_requested, bool):
+            raise ValueError(
+                "Policy review requirement must be a boolean."
+            )
+
         return cls(
             candidate_id=f"RC-{uuid4().hex[:8].upper()}",
             incident_id=incident.incident_id,
@@ -48,9 +67,11 @@ class RepairCandidate:
             validation_checks=plan["validation_checks"],
             risks=plan["risks"],
 
-            requires_human_approval=plan[
-                "requires_human_approval"
-            ],
+            requires_human_approval=(
+                generator_requested or policy_requested
+            ),
+            generator_requests_human_review=generator_requested,
+            policy_requires_human_approval=policy_requested,
 
             status="proposed",
             generator=plan.get("generator", "rule_based")

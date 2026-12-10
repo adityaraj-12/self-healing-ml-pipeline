@@ -1,5 +1,7 @@
 from time import perf_counter
 
+from healing.approval.approval_store import current_source_revision
+
 from healing.rca.rule_based_rca import RuleBasedRCA
 from healing.repair.repair_generator import RepairGenerator
 from healing.repair.repair_policy import enforce_repair_policy
@@ -22,11 +24,20 @@ class HealingOrchestrator:
         repair_generator=None,
         validator=None,
         recovery_engine=None,
+        approval_store=None,
+        source_revision_provider=None,
     ):
         self.rca = rca or RuleBasedRCA()
         self.repair_generator = repair_generator or RepairGenerator()
         self.validator = validator or RepairValidator()
-        self.recovery_engine = recovery_engine or RecoveryEngine()
+        self.approval_store = approval_store
+        self.source_revision_provider = (
+            source_revision_provider or current_source_revision
+        )
+        self.recovery_engine = recovery_engine or RecoveryEngine(
+            approval_store=self.approval_store,
+            source_revision_provider=self.source_revision_provider,
+        )
 
     def _result(
         self,
@@ -112,19 +123,67 @@ class HealingOrchestrator:
 
         validation_status = validation_report.get("status")
 
-        # A request for human review is not an ordinary repair failure.
+        # Review-required candidates must receive a persisted approval request.
+        # This stage records the request only; it never executes the repair.
         if (
             validation_status == "needs_human_approval"
             or candidate.get("requires_human_approval", False)
+            or candidate.get("generator_requests_human_review", False)
+            or candidate.get("policy_requires_human_approval", False)
             or incident.failure_type == "dependency_error"
         ):
-            recovery_result = {
-                "status": "needs_human_approval",
-                "reason": (
-                    "Human approval is required. "
-                    "No repair was executed."
-                ),
-            }
+            if self.approval_store is None:
+                recovery_result = {
+                    "status": "needs_human_approval",
+                    "reason": (
+                        "Human approval is required, but no approval store "
+                        "is configured. No repair was executed."
+                    ),
+                }
+            else:
+                try:
+                    source_revision = self.source_revision_provider()
+
+                    if hasattr(incident, "to_dict"):
+                        incident_snapshot = incident.to_dict()
+                    else:
+                        incident_snapshot = {
+                            "incident_id": incident.incident_id,
+                            "failure_type": incident.failure_type,
+                            "error_message": getattr(
+                                incident, "error_message", ""
+                            ),
+                        }
+
+                    approval_request = self.approval_store.create_request(
+                        candidate=candidate,
+                        source_revision=source_revision,
+                        incident=incident_snapshot,
+                        validation_report=validation_report,
+                        requested_by="healing_orchestrator",
+                    )
+
+                    recovery_result = {
+                        "status": "needs_human_approval",
+                        "reason": (
+                            "Human approval is required. "
+                            "No repair was executed."
+                        ),
+                        "approval_id": approval_request["approval_id"],
+                        "approval_status": "pending",
+                    }
+
+                except Exception as exc:
+                    # Fail closed if the request cannot be persisted.
+                    recovery_result = {
+                        "status": "approval_request_failed",
+                        "reason": (
+                            "Approval request could not be persisted. "
+                            "Recovery was not executed."
+                        ),
+                        "error_type": type(exc).__name__,
+                        "error": str(exc),
+                    }
 
         # Stage 4: Only a passing validation report can reach recovery.
         elif validation_status != "passed":

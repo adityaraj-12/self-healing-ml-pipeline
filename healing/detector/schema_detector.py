@@ -1,9 +1,7 @@
-def is_schema_failure(exception):
-    message = str(exception).lower()
+"""Compatibility helper backed by the canonical failure detector."""
 
-    return (
-        "schema mismatch" in message
-        or "missing" in message and "unexpected" in message
-        or "column" in message and "not found" in message
-        or type(exception).__name__ == "KeyError"
-    )
+from .failure_detector import FailureDetector
+
+
+def is_schema_failure(exception):
+    return FailureDetector().detect(exception, {})["failure_type"] == "schema_change"

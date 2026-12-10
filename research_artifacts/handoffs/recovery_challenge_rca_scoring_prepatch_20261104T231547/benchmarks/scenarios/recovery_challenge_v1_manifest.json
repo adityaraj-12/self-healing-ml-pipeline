@@ -1,0 +1,32 @@
+{
+  "schema": "recovery-challenge-source-manifest-v1",
+  "challenge_id": "recovery_challenge_v1",
+  "status": "frozen_project_authored_compound_fault_challenge",
+  "provenance": "project-authored; not independent or externally sampled",
+  "files_sha256": {
+    "benchmarks/scenarios/recovery_challenge_v1.yaml": "6252dc5f82790cb37c0aeba0db0f2d2e4439cd53548befd0b764c3399cebde1c",
+    "benchmarks/recovery_challenge_v1.py": "480f2c3688a75bf7422e694d55712e06702330681ea8d9b3045d624a4f0f7a02",
+    "tests/unit/test_recovery_challenge_v1.py": "341d28b404a5ea3ad63fdc884b4b7dc464a2990f5963acebbe96e6c634a1c330",
+    "docs/recovery_challenge_v1_protocol.md": "bc52e3f57286c330e25f85717fc0372c86bf7697b25c3d5a6cd37f6a8bf88927"
+  },
+  "case_count": 10,
+  "case_families": {
+    "data_quality": 5,
+    "configuration_error": 5
+  },
+  "methods": [
+    "no_healing",
+    "retry_once",
+    "rule_based_gated",
+    "llm_direct_isolated",
+    "llm_validated"
+  ],
+  "planned_rows_at_five_repeats": 250,
+  "planned_llm_generation_calls_at_five_repeats": 50,
+  "notes": [
+    "The LLM input has ground_truth removed from the incident serialization.",
+    "Repeated runs use fixed templates and deterministic fault masks.",
+    "llm_direct_isolated omits the separate sandbox preflight validator but retains structural validation, allowlisted action enforcement, and bounded execution.",
+    "The policy-gate ablation remains decision-only and is not an end-to-end causal safety experiment."
+  ]
+}

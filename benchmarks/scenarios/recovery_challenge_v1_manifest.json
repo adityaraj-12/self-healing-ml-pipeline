@@ -1,0 +1,53 @@
+{
+  "schema": "recovery-challenge-source-manifest-v1.1",
+  "challenge_id": "recovery_challenge_v1",
+  "status": "revised_project_authored_compound_fault_challenge_with_primary_rca_labels",
+  "provenance": "project-authored; not independent or externally sampled",
+  "files_sha256": {
+    "benchmarks/scenarios/recovery_challenge_v1.yaml": "82cb66c4b5d150f8abc889ed817357e4a347808ed8b0451197f9502dbc9d2dcd",
+    "benchmarks/recovery_challenge_v1.py": "ed32579da2dd394549d2eb56b2850d0a3d985ed518eeb5a51e70dc04652c6660",
+    "tests/unit/test_recovery_challenge_v1.py": "c631a3fd734fd5d5745b3577bfae0224d271ffad5a07f8a07c9795eb1a291f9e",
+    "docs/recovery_challenge_v1_protocol.md": "1348c79da98c14fbbd4a3d0a05d50806f547edbb45e6bbb8fd37c1b0bb95b5d4"
+  },
+  "case_count": 10,
+  "case_families": {
+    "data_quality": 5,
+    "configuration_error": 5
+  },
+  "methods": [
+    "no_healing",
+    "retry_once",
+    "rule_based_gated",
+    "llm_direct_isolated",
+    "llm_validated"
+  ],
+  "planned_rows_at_five_repeats": 250,
+  "planned_llm_generation_calls_at_five_repeats": 50,
+  "notes": [
+    "The LLM input has ground_truth removed from the incident serialization.",
+    "Repeated runs use fixed templates and deterministic fault masks.",
+    "llm_direct_isolated omits the separate sandbox preflight validator but retains structural validation, allowlisted action enforcement, and bounded execution.",
+    "The policy-gate ablation remains decision-only and is not an end-to-end causal safety experiment.",
+    "Protocol revision 1.1 adds explicit primary RCA labels and retains max_iter as a secondary injected configuration fault.",
+    "Primary RCA accuracy is scored once per fixed case template after collapsing method rows and checking consistency across repeats.",
+    "The labels were added after inspection of an unscored smoke run; they are not blind or preregistered.",
+    "Revision 1.1.1 fixes diagnosis-row family scoring and adds a regression test."
+  ],
+  "protocol_revision": "1.1.1",
+  "supersedes_fixture_sha256": "6252dc5f82790cb37c0aeba0db0f2d2e4439cd53548befd0b764c3399cebde1c",
+  "reference_environment": {
+    "scikit_learn": "1.8.0",
+    "configuration_primary_error": "Direct LogisticRegression parameter validation raised InvalidParameterError for C before the simultaneously invalid max_iter parameter.",
+    "data_quality_primary_error": "The complete StandardScaler/LogisticRegression pipeline rejected injected NaNs at LogisticRegression."
+  },
+  "primary_rca_scoring": {
+    "ground_truth_field": "ground_truth.expected_primary_root_cause_code",
+    "data_quality": "missing_feature_values",
+    "configuration_error": "invalid_parameter:C",
+    "secondary_configuration_fault": "max_iter remains injected and is not the primary surfaced error",
+    "scoring_unit": "unique case template",
+    "duplicate_method_rows": "collapsed",
+    "repeat_handling": "consistency check; repeated executions do not increase the template count",
+    "post_pilot_label_timing": "Labels were added after inspection of the unscored offline smoke output; not blind or preregistered."
+  }
+}

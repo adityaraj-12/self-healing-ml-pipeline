@@ -24,3 +24,9 @@ tests/unit/__pycache__/
 
 .ipynb_checkpoints/
 .DS_Store
+
+# Prevent macOS metadata and generated Python caches
+._*
+.mypy_cache/
+.ruff_cache/
+*.py[cod]

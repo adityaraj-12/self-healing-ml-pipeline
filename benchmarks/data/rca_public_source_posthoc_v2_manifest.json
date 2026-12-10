@@ -1,0 +1,15 @@
+{
+  "dataset_id": "rca_public_source_posthoc_v2",
+  "dataset_sha256": "42f01f67b7dd5a902f933d98e20d6d6897e7dd3040bcb51a58758d6296150f65",
+  "source_register_sha256": "6ce964e4e04d9dd750435d707f7b1a9b0e3e81e03a08e42ce30c6cc918037f21",
+  "runner_sha256": "a1e6d59f629f8560ab668cc4fce8e85b951c6a15a7e692bf5a21688a78f0740c",
+  "documentation_sha256": "42aebe59afae405d8844f78231a3180c77d8b3060dcc6f2fd49e11ecdda0918a",
+  "primary_scored_cases": 13,
+  "legacy_v1_overlap": 6,
+  "newly_added_scored_cases": 7,
+  "diagnostic_only_cases": 1,
+  "silent_non_exception_events": 5,
+  "human_annotators": 0,
+  "independent_sampling": false,
+  "status": "assistant_curated_posthoc_diagnostic_not_independent"
+}

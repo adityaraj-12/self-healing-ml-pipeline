@@ -317,3 +317,191 @@ def test_orchestrator_never_executes_dependency_repair():
 
     assert result["status"] == "needs_human_approval"
     assert recovery.called is False
+
+
+def test_orchestrator_honors_independent_review_signals():
+    from healing.orchestrator import HealingOrchestrator
+
+    scenarios = [
+        ("data_quality", "generator_requests_human_review"),
+        ("dependency_error", "policy_requires_human_approval"),
+    ]
+
+    for failure_type, expected_signal in scenarios:
+        incident = make_incident(failure_type=failure_type)
+        candidate = make_candidate(
+            failure_type=failure_type,
+            requires_human_approval=False,
+        )
+
+        # Only the generator-owned signal is supplied by the proposal.
+        if expected_signal == "generator_requests_human_review":
+            candidate[expected_signal] = True
+
+        class FakeRCA:
+            def analyze(self, incident):
+                return SimpleNamespace(
+                    to_dict=lambda: {
+                        "failure_type": incident.failure_type
+                    }
+                )
+
+        class FakeGenerator:
+            def generate(self, incident, rca):
+                return SimpleNamespace(
+                    to_dict=lambda: candidate
+                )
+
+        class FakeValidator:
+            def validate(self, candidate, incident):
+                return {
+                    "candidate_id": candidate["candidate_id"],
+                    "incident_id": incident.incident_id,
+                    "failure_type": candidate["failure_type"],
+                    "status": "passed",
+                }
+
+        class FakeRecovery:
+            called = False
+
+            def recover(self, incident, candidate, report):
+                self.called = True
+                return {"status": "recovered"}
+
+        recovery = FakeRecovery()
+
+        orchestrator = HealingOrchestrator(
+            rca=FakeRCA(),
+            repair_generator=FakeGenerator(),
+            validator=FakeValidator(),
+            recovery_engine=recovery,
+        )
+
+        result = orchestrator.run(incident)
+
+        assert result["candidate"][expected_signal] is True
+        assert result["candidate"]["requires_human_approval"] is True
+        assert result["status"] == "needs_human_approval"
+        assert recovery.called is False, failure_type
+
+
+def test_orchestrator_persists_approval_request(tmp_path):
+    from healing.approval.approval_store import ApprovalStore
+    from healing.orchestrator import HealingOrchestrator
+
+    incident = make_incident()
+    candidate = make_candidate()
+    candidate["requires_human_approval"] = True
+    candidate["generator_requests_human_review"] = True
+
+    class FakeRCA:
+        def analyze(self, incident):
+            return SimpleNamespace(
+                to_dict=lambda: {"failure_type": incident.failure_type}
+            )
+
+    class FakeGenerator:
+        def generate(self, incident, rca):
+            return SimpleNamespace(to_dict=lambda: candidate)
+
+    class FakeValidator:
+        def validate(self, candidate, incident):
+            return {
+                "candidate_id": candidate["candidate_id"],
+                "incident_id": incident.incident_id,
+                "failure_type": candidate["failure_type"],
+                "status": "passed",
+            }
+
+    class FakeRecovery:
+        called = False
+
+        def recover(self, incident, candidate, report):
+            self.called = True
+            return {"status": "recovered"}
+
+    store = ApprovalStore(tmp_path / "approvals" / "events.jsonl")
+    recovery = FakeRecovery()
+
+    orchestrator = HealingOrchestrator(
+        rca=FakeRCA(),
+        repair_generator=FakeGenerator(),
+        validator=FakeValidator(),
+        recovery_engine=recovery,
+        approval_store=store,
+        source_revision_provider=lambda: "test-source-revision",
+    )
+
+    result = orchestrator.run(incident)
+
+    assert result["status"] == "needs_human_approval"
+    assert result["recovery_result"]["approval_status"] == "pending"
+    assert recovery.called is False
+
+    approval_id = result["recovery_result"]["approval_id"]
+    request = store.get_request(approval_id)
+
+    assert request["status"] == "pending"
+    assert request["candidate_id"] == candidate["candidate_id"]
+    assert request["incident_id"] == incident.incident_id
+    assert request["candidate"] == {
+        **candidate,
+        "policy_requires_human_approval": False,
+        "status": "proposed",
+    }
+    assert request["source_revision"] == "test-source-revision"
+
+
+def test_orchestrator_fails_closed_when_approval_persistence_fails():
+    from healing.orchestrator import HealingOrchestrator
+
+    incident = make_incident()
+    candidate = make_candidate()
+    candidate["requires_human_approval"] = True
+
+    class FakeRCA:
+        def analyze(self, incident):
+            return SimpleNamespace(
+                to_dict=lambda: {"failure_type": incident.failure_type}
+            )
+
+    class FakeGenerator:
+        def generate(self, incident, rca):
+            return SimpleNamespace(to_dict=lambda: candidate)
+
+    class FakeValidator:
+        def validate(self, candidate, incident):
+            return {
+                "candidate_id": candidate["candidate_id"],
+                "incident_id": incident.incident_id,
+                "failure_type": candidate["failure_type"],
+                "status": "passed",
+            }
+
+    class FailingApprovalStore:
+        def create_request(self, **kwargs):
+            raise OSError("Synthetic approval-ledger failure")
+
+    class FakeRecovery:
+        called = False
+
+        def recover(self, incident, candidate, report):
+            self.called = True
+            return {"status": "recovered"}
+
+    recovery = FakeRecovery()
+
+    orchestrator = HealingOrchestrator(
+        rca=FakeRCA(),
+        repair_generator=FakeGenerator(),
+        validator=FakeValidator(),
+        recovery_engine=recovery,
+        approval_store=FailingApprovalStore(),
+        source_revision_provider=lambda: "test-source-revision",
+    )
+
+    result = orchestrator.run(incident)
+
+    assert result["status"] == "approval_request_failed"
+    assert "Synthetic approval-ledger failure" in result["recovery_result"]["error"]
+    assert recovery.called is False

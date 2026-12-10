@@ -7,6 +7,24 @@ from healing.repair.repair_candidate import RepairCandidate
 from healing.repair.llm_io_capture import capture_failure, capture_success
 
 
+def _without_ground_truth(value):
+    """Return a recursively sanitized copy for LLM-facing serialization."""
+    if isinstance(value, dict):
+        return {
+            key: _without_ground_truth(item)
+            for key, item in value.items()
+            if not (isinstance(key, str) and key.casefold() == "ground_truth")
+        }
+
+    if isinstance(value, list):
+        return [_without_ground_truth(item) for item in value]
+
+    if isinstance(value, tuple):
+        return tuple(_without_ground_truth(item) for item in value)
+
+    return value
+
+
 class LLMRepairGenerator:
 
     ALLOWED_ACTIONS = {
@@ -89,6 +107,15 @@ class LLMRepairGenerator:
             raise ValueError(
                 f"Unrecognized repair-plan fields: {sorted(unexpected_plan_keys)}"
             )
+
+        requested_review = plan.get("requires_human_approval", False)
+        if not isinstance(requested_review, bool):
+            raise ValueError(
+                "requires_human_approval must be a boolean."
+            )
+
+        # Preserve the proposal generator's original review request.
+        plan["generator_requests_human_review"] = requested_review
 
         failure_type = incident.failure_type
 
@@ -234,7 +261,13 @@ class LLMRepairGenerator:
                     "Proposed module does not match the observed error."
                 )
 
-            plan["requires_human_approval"] = True
+        # System policy is recorded separately from the generator request.
+        policy_requires_review = failure_type == "dependency_error"
+        plan["policy_requires_human_approval"] = policy_requires_review
+        plan["requires_human_approval"] = (
+            plan["generator_requests_human_review"]
+            or policy_requires_review
+        )
 
         # Prevent malformed or overly broad proposals.
         if not isinstance(plan.get("evidence"), list):
@@ -261,8 +294,10 @@ class LLMRepairGenerator:
         return plan
 
     def generate(self, incident, rca):
-        incident_data = incident.to_dict()
-        rca_data = rca.to_dict()
+        # Build independent LLM-facing copies. Internal evaluation labels
+        # must never be included in provider prompts or captured requests.
+        incident_data = _without_ground_truth(incident.to_dict())
+        rca_data = _without_ground_truth(rca.to_dict())
 
         failure_type = incident.failure_type
         if (
@@ -387,10 +422,10 @@ class LLMRepairGenerator:
         Generate one evidence-grounded repair candidate.
 
         INCIDENT:
-        {json.dumps(incident.to_dict(), indent=2)}
+        {json.dumps(incident_data, indent=2)}
 
         ROOT-CAUSE ANALYSIS:
-        {json.dumps(rca.to_dict(), indent=2)}
+        {json.dumps(rca_data, indent=2)}
 
         FAILURE-SPECIFIC REQUIREMENTS:
         {action_instruction}

@@ -1,0 +1,19 @@
+{
+  "evaluation": "rca_public_source_posthoc_v2",
+  "report_revision": "corrected_sample_size_statement",
+  "correction": "Editorial correction: 11-case -> 13-case; 13 = 6 legacy + 7 newly added.",
+  "reproduction_mode": "isolated_git_HEAD",
+  "git_commit": "02e7e99c7fcb963270ccfb433dce6a8774024ad6",
+  "dataset_sha256": "42f01f67b7dd5a902f933d98e20d6d6897e7dd3040bcb51a58758d6296150f65",
+  "runner_sha256": "a1e6d59f629f8560ab668cc4fce8e85b951c6a15a7e692bf5a21688a78f0740c",
+  "failure_detector_sha256": "48034d5eab01038512514dbadf6507e349281dc47d49c0ea50cb0dc0936b171e",
+  "rule_based_rca_sha256": "00a0dc340102408c5a2dc0ff430c25691795f9b551197eefee49caf3131a6164",
+  "original_report": "rca_public_source_posthoc_v2_frozen_head_02e7e99_20261201.json",
+  "original_report_sha256": "6022abd699c52989e8768e0008b81f03a90f75daedb923af9522a8126e56d1f7",
+  "corrected_report": "rca_public_source_posthoc_v2_frozen_head_02e7e99_corrected_dataset_20261202.json",
+  "corrected_report_sha256": "a04a97f3e1f22db6c09d015efbe643c6975634da3446a93eb5bf81c9602be1eb",
+  "case_results_identical": true,
+  "all_metrics_identical": true,
+  "limitations_difference": "Only the primary sample-size wording changed.",
+  "generated_at_utc": "2026-12-02T10:13:33.755524+00:00"
+}

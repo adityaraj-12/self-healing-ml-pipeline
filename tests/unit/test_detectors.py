@@ -101,8 +101,8 @@ def test_dependency_detector_recognizes_missing_module():
     )
 
 
-def test_dependency_detector_recognizes_import_error():
-    assert is_dependency_failure(
+def test_dependency_detector_rejects_ambiguous_import_error():
+    assert not is_dependency_failure(
         ImportError("Cannot import required component")
     )
 

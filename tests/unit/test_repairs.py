@@ -303,3 +303,31 @@ def test_planner_escalates_non_missing_data_quality_subtypes():
 
     assert candidate["action"] == "manual_diagnosis"
     assert candidate["requires_human_approval"] is True
+
+
+def test_policy_preserves_generator_requested_human_review():
+    candidate = {
+        "failure_type": "data_quality",
+        "action": "impute_missing_values",
+        "requires_human_approval": True,
+    }
+
+    repaired = enforce_repair_policy(candidate)
+
+    assert repaired["generator_requests_human_review"] is True
+    assert repaired["policy_requires_human_approval"] is False
+    assert repaired["requires_human_approval"] is True
+
+
+def test_policy_records_mandatory_review_separately():
+    candidate = {
+        "failure_type": "dependency_error",
+        "action": "verify_dependency",
+        "requires_human_approval": False,
+    }
+
+    repaired = enforce_repair_policy(candidate)
+
+    assert repaired["generator_requests_human_review"] is False
+    assert repaired["policy_requires_human_approval"] is True
+    assert repaired["requires_human_approval"] is True

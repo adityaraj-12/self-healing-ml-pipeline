@@ -1,0 +1,15 @@
+{
+  "dataset_id": "rca_external_annotation_candidate_v2",
+  "handoff_status": "draft_for_independent_source_screening",
+  "created_at_utc": "2026-10-30T17:04:07.401256+00:00",
+  "candidate_count": 40,
+  "v1_packet_sha256": "c44f0b6cbdda9bffcab04be298d3d260b76a56c8cdd02c51ab46d70b1f17b5de",
+  "v1_source_register_sha256": "b39a3b512c9f7f846d70bd1d35e22db226013f4466a584485c048993e712095b",
+  "original_rca_implementation_sha256": "00a0dc340102408c5a2dc0ff430c25691795f9b551197eefee49caf3131a6164",
+  "coordinator_worksheet_sha256": "00b5af6f822042ad34e060ffd815bb137f9b6801817fb108df3704d18417b33b",
+  "coordinator_instructions_sha256": "9bee449fccf123881fab7ccaebeeb3ba58c3a96627587d53c3b1a5a6e11b99d2",
+  "selection_protocol_template_sha256": "6cb6abc78a6248d65275a447db2e3483e10590e1d3ad90c7881cbddb2c18411d",
+  "selection_limitation": "Original candidates were assistant-assisted after RCA implementation. Independent sampling requires a separately documented predeclared search and selection procedure.",
+  "no_human_labels_generated": true,
+  "no_model_predictions_included": true
+}

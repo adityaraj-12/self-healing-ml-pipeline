@@ -1,12 +1,7 @@
-def is_dependency_failure(exception):
-    exception_type = type(exception).__name__
-    message = str(exception).lower()
+"""Compatibility helper backed by the canonical failure detector."""
 
-    return (
-        exception_type in {
-            "ModuleNotFoundError",
-            "ImportError"
-        }
-        or "no module named" in message
-        or "dependency" in message
-    )
+from .failure_detector import FailureDetector
+
+
+def is_dependency_failure(exception):
+    return FailureDetector().detect(exception, {})["failure_type"] == "dependency_error"

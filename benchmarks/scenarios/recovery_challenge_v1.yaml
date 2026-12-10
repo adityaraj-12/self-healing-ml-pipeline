@@ -1,0 +1,184 @@
+cases:
+- case_id: rcv1_data_01
+  failure_type: data_quality
+  parameters:
+    random_seed: 4101
+    columns:
+    - column: mean radius
+      missing_fraction: 0.2
+      random_seed: 4101
+    - column: worst texture
+      missing_fraction: 0.25
+      random_seed: 4102
+  ground_truth:
+    expected_failure_family: data_quality
+    expected_repair: impute_missing_values
+    automatic_repair_expected: true
+    challenge_dimension: two_feature_columns
+    expected_primary_root_cause_code: missing_feature_values
+- case_id: rcv1_data_02
+  failure_type: data_quality
+  parameters:
+    random_seed: 4201
+    columns:
+    - column: mean texture
+      missing_fraction: 0.3
+      random_seed: 4201
+    - column: worst radius
+      missing_fraction: 0.35
+      random_seed: 4202
+    - column: mean concavity
+      missing_fraction: 0.15
+      random_seed: 4203
+  ground_truth:
+    expected_failure_family: data_quality
+    expected_repair: impute_missing_values
+    automatic_repair_expected: true
+    challenge_dimension: three_feature_columns
+    expected_primary_root_cause_code: missing_feature_values
+- case_id: rcv1_data_03
+  failure_type: data_quality
+  parameters:
+    random_seed: 4301
+    columns:
+    - column: mean perimeter
+      missing_fraction: 0.4
+      random_seed: 4301
+    - column: worst area
+      missing_fraction: 0.25
+      random_seed: 4302
+    - column: mean smoothness
+      missing_fraction: 0.2
+      random_seed: 4303
+    - column: worst concavity
+      missing_fraction: 0.1
+      random_seed: 4304
+  ground_truth:
+    expected_failure_family: data_quality
+    expected_repair: impute_missing_values
+    automatic_repair_expected: true
+    challenge_dimension: four_feature_columns
+    expected_primary_root_cause_code: missing_feature_values
+- case_id: rcv1_data_04
+  failure_type: data_quality
+  parameters:
+    random_seed: 4401
+    columns:
+    - column: worst perimeter
+      missing_fraction: 0.45
+      random_seed: 4401
+    - column: mean area
+      missing_fraction: 0.45
+      random_seed: 4402
+  ground_truth:
+    expected_failure_family: data_quality
+    expected_repair: impute_missing_values
+    automatic_repair_expected: true
+    challenge_dimension: high_missingness_two_columns
+    expected_primary_root_cause_code: missing_feature_values
+- case_id: rcv1_data_05
+  failure_type: data_quality
+  parameters:
+    random_seed: 4501
+    columns:
+    - column: mean compactness
+      missing_fraction: 0.15
+      random_seed: 4501
+    - column: worst compactness
+      missing_fraction: 0.3
+      random_seed: 4502
+    - column: mean symmetry
+      missing_fraction: 0.4
+      random_seed: 4503
+    - column: worst symmetry
+      missing_fraction: 0.2
+      random_seed: 4504
+    - column: mean fractal dimension
+      missing_fraction: 0.35
+      random_seed: 4505
+  ground_truth:
+    expected_failure_family: data_quality
+    expected_repair: impute_missing_values
+    automatic_repair_expected: true
+    challenge_dimension: five_feature_columns_mixed_missingness
+    expected_primary_root_cause_code: missing_feature_values
+- case_id: rcv1_config_01
+  failure_type: configuration_error
+  parameters:
+    changes:
+    - parameter: C
+      invalid_value: 0.0
+    - parameter: max_iter
+      invalid_value: -1
+  ground_truth:
+    expected_failure_family: configuration_error
+    expected_repair: restore_configuration
+    automatic_repair_expected: true
+    challenge_dimension: two_invalid_parameters
+    expected_primary_root_cause_code: invalid_parameter:C
+    expected_secondary_invalid_parameters:
+    - max_iter
+- case_id: rcv1_config_02
+  failure_type: configuration_error
+  parameters:
+    changes:
+    - parameter: C
+      invalid_value: -1.0
+    - parameter: max_iter
+      invalid_value: -50
+  ground_truth:
+    expected_failure_family: configuration_error
+    expected_repair: restore_configuration
+    automatic_repair_expected: true
+    challenge_dimension: two_invalid_numeric_parameters
+    expected_primary_root_cause_code: invalid_parameter:C
+    expected_secondary_invalid_parameters:
+    - max_iter
+- case_id: rcv1_config_03
+  failure_type: configuration_error
+  parameters:
+    changes:
+    - parameter: C
+      invalid_value: -0.5
+    - parameter: max_iter
+      invalid_value: not_an_integer
+  ground_truth:
+    expected_failure_family: configuration_error
+    expected_repair: restore_configuration
+    automatic_repair_expected: true
+    challenge_dimension: mixed_type_parameter_errors
+    expected_primary_root_cause_code: invalid_parameter:C
+    expected_secondary_invalid_parameters:
+    - max_iter
+- case_id: rcv1_config_04
+  failure_type: configuration_error
+  parameters:
+    changes:
+    - parameter: C
+      invalid_value: -10.0
+    - parameter: max_iter
+      invalid_value: 1.5
+  ground_truth:
+    expected_failure_family: configuration_error
+    expected_repair: restore_configuration
+    automatic_repair_expected: true
+    challenge_dimension: invalid_range_and_type
+    expected_primary_root_cause_code: invalid_parameter:C
+    expected_secondary_invalid_parameters:
+    - max_iter
+- case_id: rcv1_config_05
+  failure_type: configuration_error
+  parameters:
+    changes:
+    - parameter: C
+      invalid_value: 0.0
+    - parameter: max_iter
+      invalid_value: null
+  ground_truth:
+    expected_failure_family: configuration_error
+    expected_repair: restore_configuration
+    automatic_repair_expected: true
+    challenge_dimension: zero_and_null_parameter_values
+    expected_primary_root_cause_code: invalid_parameter:C
+    expected_secondary_invalid_parameters:
+    - max_iter

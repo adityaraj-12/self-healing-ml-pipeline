@@ -1,0 +1,39 @@
+{
+  "manifest_version": "1.0",
+  "dataset_id": "failure_family_regression_v2",
+  "dataset_version": "2.0.0",
+  "dataset_path": "benchmarks/data/failure_family_regression_v2.json",
+  "dataset_sha256": "4626bf7366f6253e9d67e0dec65737ec3e45e3293daf57c6352df6590047a865",
+  "v1_dataset_sha256": "e34c069d21e57950a51f46f6ec1c64fefd5ea7cab741cd0ef20b5e16c203b86d",
+  "case_count": 55,
+  "provenance": {
+    "inherited_v1_cases": 34,
+    "new_v2_cases": 21,
+    "revised_expectations": {
+      "dependency_cannot_import_name": "unknown_runtime_failure",
+      "dependency_dll_load": "unknown_runtime_failure",
+      "dependency_import_failed": "unknown_runtime_failure"
+    },
+    "external_annotation": false,
+    "independent_annotation": false
+  },
+  "detector_implementation_sha256": "de7acc07c8a6271afff19ab4e945a181c2b558507c08da502c787dbe89643c39",
+  "source_sha256": {
+    "healing/detector/failure_detector.py": "de7acc07c8a6271afff19ab4e945a181c2b558507c08da502c787dbe89643c39",
+    "healing/detector/runtime_detector.py": "9a510fef156d9d8e7d35c8a7e2665e3a941f3a8a1128966be9a3d6b61cae8f5f",
+    "healing/detector/schema_detector.py": "f0e9aaafc222a7336df19aef69dbb7b4697c8c4a2c6d418f8ed751c0082ee2f6",
+    "healing/detector/data_quality_detector.py": "d2b647e13e90b6b7ae61cfe0f8e91550fc8e18c219500fc7479cb4f4fa1e8497",
+    "healing/detector/config_detector.py": "55efce81b7ddfc05811b2eb937cbbc3b01fa6dd5cd46fb077916ea6e249be606",
+    "healing/incidents/context_builder.py": "dc7803ef69b4719efaf866f9c8b0ad22978c187ecf3bed39bba67f37f19a6dc8",
+    "healing/incidents/incident_builder.py": "871c993176efa37682262975d44aca3d2489b17db5aba55fadcdbd984ded3d12",
+    "benchmarks/failure_family_regression.py": "eea8ed5b5d56781f95383ffc97ef51efd3fe782206d5f6cbcb9a2b9f5a5a1447"
+  },
+  "git_commit_at_creation": "02e7e99c7fcb963270ccfb433dce6a8774024ad6",
+  "created_at_utc": "2026-11-02T15:21:10.592953+00:00",
+  "limitations": [
+    "Developer-authored regression fixture.",
+    "Not independently annotated or blind.",
+    "Not an external accuracy estimate.",
+    "Do not tune on this fixture and describe it as held-out evidence."
+  ]
+}

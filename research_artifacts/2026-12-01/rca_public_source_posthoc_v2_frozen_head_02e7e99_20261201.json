@@ -1,0 +1,1226 @@
+{
+  "dataset_id": "rca_public_source_posthoc_v2",
+  "generated_at_utc": "2026-12-01T17:55:26.665202+00:00",
+  "dataset_sha256": "fa8a76b7613f6d6b415359bb92a579fd539f38c978acb98bc59ad172bc43aa78",
+  "rule_based_rca_sha256": "00a0dc340102408c5a2dc0ff430c25691795f9b551197eefee49caf3131a6164",
+  "failure_detector_sha256": "48034d5eab01038512514dbadf6507e349281dc47d49c0ea50cb0dc0936b171e",
+  "selection_method": "Assistant-curated purposive selection after inspection of FailureDetector, RuleBasedRCA and V1 outputs. Not independent, blinded or preregistered.",
+  "label_provenance": "Assistant source-grounded judgments from public issue bodies, reproductions and maintainer/contributor comments. No independent human annotators.",
+  "n_primary_scored": 13,
+  "n_legacy_v1_overlap": 6,
+  "n_newly_added_scored": 7,
+  "n_diagnostic_only_not_scored": 1,
+  "n_non_exception_events_out_of_scope": 5,
+  "primary_metrics": {
+    "cohort": "all_primary_scored",
+    "n": 13,
+    "family_detection_metrics": {
+      "n": 13,
+      "correct": 4,
+      "accuracy": 0.3077,
+      "wilson_95_descriptive": [
+        0.1268,
+        0.5763
+      ],
+      "macro_f1": 0.1467,
+      "majority_class_baseline_accuracy": 0.5385,
+      "majority_class": "unknown_runtime_failure",
+      "per_class": {
+        "configuration_error": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "data_quality": {
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "dependency_error": {
+          "support": 1,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.3333
+        },
+        "schema_change": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown_runtime_failure": {
+          "support": 7,
+          "precision": 0.375,
+          "recall": 0.4286,
+          "f1": 0.4
+        }
+      },
+      "confusion_matrix": {
+        "configuration_error": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 0,
+          "schema_change": 0,
+          "unknown_runtime_failure": 1
+        },
+        "data_quality": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 0,
+          "schema_change": 0,
+          "unknown_runtime_failure": 3
+        },
+        "dependency_error": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 1,
+          "schema_change": 0,
+          "unknown_runtime_failure": 0
+        },
+        "schema_change": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 0,
+          "schema_change": 0,
+          "unknown_runtime_failure": 1
+        },
+        "unknown_runtime_failure": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 4,
+          "schema_change": 0,
+          "unknown_runtime_failure": 3
+        }
+      }
+    },
+    "conditional_subcode_metrics": {
+      "n": 13,
+      "correct": 9,
+      "accuracy": 0.6923,
+      "wilson_95_descriptive": [
+        0.4237,
+        0.8732
+      ],
+      "macro_f1": 0.5,
+      "majority_class_baseline_accuracy": 0.5385,
+      "majority_class": "unknown",
+      "per_class": {
+        "invalid_feature_types": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        "invalid_model_configuration": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_parameter:input_length": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "schema_mismatch": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unclassified_data_quality": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "invalid_feature_types": {
+          "invalid_feature_types": 1,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 2,
+          "unknown": 0
+        },
+        "invalid_model_configuration": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "schema_mismatch": 1,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "invalid_parameter:input_length": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 1,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 1,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "schema_mismatch": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "unclassified_data_quality": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 7
+        }
+      }
+    },
+    "combined_two_stage_subcode_metrics": {
+      "n": 13,
+      "correct": 4,
+      "accuracy": 0.3077,
+      "wilson_95_descriptive": [
+        0.1268,
+        0.5763
+      ],
+      "macro_f1": 0.28,
+      "majority_class_baseline_accuracy": 0.5385,
+      "majority_class": "unknown",
+      "per_class": {
+        "invalid_feature_types": {
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_model_configuration": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_parameter:input_length": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:mypackage": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:torch._C._distributed_c10d": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "missing_module:torch.version": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:transformers_modules.saved_model_v1": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 7,
+          "precision": 0.375,
+          "recall": 0.4286,
+          "f1": 0.4
+        }
+      },
+      "confusion_matrix": {
+        "invalid_feature_types": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 3
+        },
+        "invalid_model_configuration": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 1
+        },
+        "invalid_parameter:input_length": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 1
+        },
+        "missing_module:mypackage": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "missing_module:torch._C._distributed_c10d": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 1,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "missing_module:torch.version": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "missing_module:transformers_modules.saved_model_v1": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:mypackage": 1,
+          "missing_module:torch._C._distributed_c10d": 1,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 1,
+          "missing_module:transformers_modules.saved_model_v1": 1,
+          "unknown": 3
+        }
+      }
+    },
+    "joint_family_and_subcode_accuracy": 0.3077
+  },
+  "legacy_v1_overlap_metrics": {
+    "cohort": "legacy_v1_overlap",
+    "n": 6,
+    "family_detection_metrics": {
+      "n": 6,
+      "correct": 2,
+      "accuracy": 0.3333,
+      "wilson_95_descriptive": [
+        0.0968,
+        0.7
+      ],
+      "macro_f1": 0.2083,
+      "majority_class_baseline_accuracy": 0.5,
+      "majority_class": "unknown_runtime_failure",
+      "per_class": {
+        "configuration_error": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "data_quality": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "dependency_error": {
+          "support": 1,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "unknown_runtime_failure": {
+          "support": 3,
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333
+        }
+      },
+      "confusion_matrix": {
+        "configuration_error": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 0,
+          "unknown_runtime_failure": 1
+        },
+        "data_quality": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 0,
+          "unknown_runtime_failure": 1
+        },
+        "dependency_error": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 1,
+          "unknown_runtime_failure": 0
+        },
+        "unknown_runtime_failure": {
+          "configuration_error": 0,
+          "data_quality": 0,
+          "dependency_error": 2,
+          "unknown_runtime_failure": 1
+        }
+      }
+    },
+    "conditional_subcode_metrics": {
+      "n": 6,
+      "correct": 5,
+      "accuracy": 0.8333,
+      "wilson_95_descriptive": [
+        0.4365,
+        0.9699
+      ],
+      "macro_f1": 0.75,
+      "majority_class_baseline_accuracy": 0.5,
+      "majority_class": "unknown",
+      "per_class": {
+        "invalid_feature_types": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invalid_model_configuration": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_parameter:input_length": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unknown": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "invalid_feature_types": {
+          "invalid_feature_types": 1,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "unknown": 0
+        },
+        "invalid_model_configuration": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "unknown": 0
+        },
+        "invalid_parameter:input_length": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 1,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "unknown": 0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 1,
+          "unknown": 0
+        },
+        "unknown": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "unknown": 3
+        }
+      }
+    },
+    "combined_two_stage_subcode_metrics": {
+      "n": 6,
+      "correct": 2,
+      "accuracy": 0.3333,
+      "wilson_95_descriptive": [
+        0.0968,
+        0.7
+      ],
+      "macro_f1": 0.3333,
+      "majority_class_baseline_accuracy": 0.5,
+      "majority_class": "unknown",
+      "per_class": {
+        "invalid_feature_types": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_parameter:input_length": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "missing_module:torch.version": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:transformers_modules.saved_model_v1": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 3,
+          "precision": 0.3333,
+          "recall": 0.3333,
+          "f1": 0.3333
+        }
+      },
+      "confusion_matrix": {
+        "invalid_feature_types": {
+          "invalid_feature_types": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 1
+        },
+        "invalid_parameter:input_length": {
+          "invalid_feature_types": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 1
+        },
+        "missing_module:torch.distributed.checkpoint.format_utils": {
+          "invalid_feature_types": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 1,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "missing_module:torch.version": {
+          "invalid_feature_types": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "missing_module:transformers_modules.saved_model_v1": {
+          "invalid_feature_types": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 0,
+          "missing_module:transformers_modules.saved_model_v1": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "invalid_feature_types": 0,
+          "invalid_parameter:input_length": 0,
+          "missing_module:torch.distributed.checkpoint.format_utils": 0,
+          "missing_module:torch.version": 1,
+          "missing_module:transformers_modules.saved_model_v1": 1,
+          "unknown": 1
+        }
+      }
+    },
+    "joint_family_and_subcode_accuracy": 0.3333
+  },
+  "newly_added_only_metrics": {
+    "cohort": "newly_added_only",
+    "n": 7,
+    "family_detection_metrics": {
+      "n": 7,
+      "correct": 2,
+      "accuracy": 0.2857,
+      "wilson_95_descriptive": [
+        0.0822,
+        0.6411
+      ],
+      "macro_f1": 0.1481,
+      "majority_class_baseline_accuracy": 0.5714,
+      "majority_class": "unknown_runtime_failure",
+      "per_class": {
+        "data_quality": {
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "dependency_error": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "schema_change": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown_runtime_failure": {
+          "support": 4,
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1": 0.4444
+        }
+      },
+      "confusion_matrix": {
+        "data_quality": {
+          "data_quality": 0,
+          "dependency_error": 0,
+          "schema_change": 0,
+          "unknown_runtime_failure": 2
+        },
+        "dependency_error": {
+          "data_quality": 0,
+          "dependency_error": 0,
+          "schema_change": 0,
+          "unknown_runtime_failure": 0
+        },
+        "schema_change": {
+          "data_quality": 0,
+          "dependency_error": 0,
+          "schema_change": 0,
+          "unknown_runtime_failure": 1
+        },
+        "unknown_runtime_failure": {
+          "data_quality": 0,
+          "dependency_error": 2,
+          "schema_change": 0,
+          "unknown_runtime_failure": 2
+        }
+      }
+    },
+    "conditional_subcode_metrics": {
+      "n": 7,
+      "correct": 4,
+      "accuracy": 0.5714,
+      "wilson_95_descriptive": [
+        0.2505,
+        0.8418
+      ],
+      "macro_f1": 0.3333,
+      "majority_class_baseline_accuracy": 0.5714,
+      "majority_class": "unknown",
+      "per_class": {
+        "invalid_feature_types": {
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_model_configuration": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "schema_mismatch": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unclassified_data_quality": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": {
+        "invalid_feature_types": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 2,
+          "unknown": 0
+        },
+        "invalid_model_configuration": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "schema_mismatch": 1,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "schema_mismatch": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "unclassified_data_quality": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "schema_mismatch": 0,
+          "unclassified_data_quality": 0,
+          "unknown": 4
+        }
+      }
+    },
+    "combined_two_stage_subcode_metrics": {
+      "n": 7,
+      "correct": 2,
+      "accuracy": 0.2857,
+      "wilson_95_descriptive": [
+        0.0822,
+        0.6411
+      ],
+      "macro_f1": 0.1481,
+      "majority_class_baseline_accuracy": 0.5714,
+      "majority_class": "unknown",
+      "per_class": {
+        "invalid_feature_types": {
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "invalid_model_configuration": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:mypackage": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "missing_module:torch._C._distributed_c10d": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 4,
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1": 0.4444
+        }
+      },
+      "confusion_matrix": {
+        "invalid_feature_types": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "unknown": 2
+        },
+        "invalid_model_configuration": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "unknown": 1
+        },
+        "missing_module:mypackage": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "unknown": 0
+        },
+        "missing_module:torch._C._distributed_c10d": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "missing_module:mypackage": 0,
+          "missing_module:torch._C._distributed_c10d": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "invalid_feature_types": 0,
+          "invalid_model_configuration": 0,
+          "missing_module:mypackage": 1,
+          "missing_module:torch._C._distributed_c10d": 1,
+          "unknown": 2
+        }
+      }
+    },
+    "joint_family_and_subcode_accuracy": 0.2857
+  },
+  "case_results": [
+    {
+      "case_id": "PUB-001",
+      "cohort": "legacy_v1_overlap",
+      "include_primary_metrics": true,
+      "source_project": "Hugging Face Transformers",
+      "source_issue": 30908,
+      "source_url": "https://github.com/huggingface/transformers/issues/30908",
+      "reference_failure_family": "dependency_error",
+      "predicted_failure_family": "dependency_error",
+      "family_correct": true,
+      "reference_root_cause_code": "missing_module:torch.distributed.checkpoint.format_utils",
+      "conditional_predicted_code": "missing_module:torch.distributed.checkpoint.format_utils",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "missing_module:torch.distributed.checkpoint.format_utils",
+      "combined_code_correct": true,
+      "detector_confidence": 0.99,
+      "detector_reason": "Dependency or import failure detected from exception evidence.",
+      "label_confidence": "high",
+      "label_basis": "Issue traceback and reporter-confirmed upgrade resolution.",
+      "source_resolution": "Contributor suggested upgrading PyTorch; reporter confirmed the upgrade resolved the error."
+    },
+    {
+      "case_id": "PUB-002",
+      "cohort": "legacy_v1_overlap",
+      "include_primary_metrics": true,
+      "source_project": "Hugging Face Transformers",
+      "source_issue": 40496,
+      "source_url": "https://github.com/huggingface/transformers/issues/40496",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "dependency_error",
+      "family_correct": false,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "missing_module:transformers_modules.saved_model_v1",
+      "combined_code_correct": false,
+      "detector_confidence": 0.99,
+      "detector_reason": "Dependency or import failure detected from exception evidence.",
+      "label_confidence": "high",
+      "label_basis": "Issue reproduction and contributor code-level root-cause explanation.",
+      "source_resolution": "Contributor explained root cause and proposed sanitization fix; issue state is not treated as proof of a merged fix."
+    },
+    {
+      "case_id": "PUB-003",
+      "cohort": "legacy_v1_overlap",
+      "include_primary_metrics": true,
+      "source_project": "PyTorch",
+      "source_issue": 167996,
+      "source_url": "https://github.com/pytorch/pytorch/issues/167996",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "dependency_error",
+      "family_correct": false,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "missing_module:torch.version",
+      "combined_code_correct": false,
+      "detector_confidence": 0.99,
+      "detector_reason": "Dependency or import failure detected from exception evidence.",
+      "label_confidence": "high",
+      "label_basis": "Project-collaborator root-cause explanation.",
+      "source_resolution": "Collaborator attributed failure to running Python from the PyTorch source directory, which shadows the installed package."
+    },
+    {
+      "case_id": "PUB-004",
+      "cohort": "legacy_v1_overlap",
+      "include_primary_metrics": true,
+      "source_project": "Apache Arrow",
+      "source_issue": 44224,
+      "source_url": "https://github.com/apache/arrow/issues/44224",
+      "reference_failure_family": "data_quality",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": false,
+      "reference_root_cause_code": "invalid_feature_types",
+      "conditional_predicted_code": "invalid_feature_types",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": false,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Arrow member diagnosis and documented workaround.",
+      "source_resolution": "Arrow member confirmed UUID values were unsupported in the relevant inference path and suggested converting UUIDs to bytes; issue later linked to a PR."
+    },
+    {
+      "case_id": "PUB-005",
+      "cohort": "legacy_v1_overlap",
+      "include_primary_metrics": true,
+      "source_project": "Keras",
+      "source_issue": 19282,
+      "source_url": "https://github.com/keras-team/keras/issues/19282",
+      "reference_failure_family": "configuration_error",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": false,
+      "reference_root_cause_code": "invalid_parameter:input_length",
+      "conditional_predicted_code": "invalid_model_configuration",
+      "conditional_code_correct": false,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": false,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Project-contributor API explanation.",
+      "source_resolution": "Contributor explained input_length is no longer an argument to Embedding in Keras 3; compatibility/configuration incident, not necessarily a framework defect."
+    },
+    {
+      "case_id": "PUB-006",
+      "cohort": "legacy_v1_overlap",
+      "include_primary_metrics": true,
+      "source_project": "Keras",
+      "source_issue": 21529,
+      "source_url": "https://github.com/keras-team/keras/issues/21529",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": true,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": true,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "medium",
+      "label_basis": "Collaborator reproduced on Keras 3.11.0 and traced to compute_output_shape; resolution history not definitive.",
+      "source_resolution": "Collaborator traced shape error to a Rescaling.compute_output_shape change; later stale/completed activity and workarounds mean no clean fix confirmation."
+    },
+    {
+      "case_id": "PUB2-001",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "Apache Airflow",
+      "source_issue": 65942,
+      "source_url": "https://github.com/apache/airflow/issues/65942",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "dependency_error",
+      "family_correct": false,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "missing_module:mypackage",
+      "combined_code_correct": false,
+      "detector_confidence": 0.99,
+      "detector_reason": "Dependency or import failure detected from exception evidence.",
+      "label_confidence": "high",
+      "label_basis": "Detailed production incident description, stack trace and explicit root-cause narrative.",
+      "source_resolution": "Describes production failure mechanism and proposed subprocess correction; do not infer merged resolution from status alone."
+    },
+    {
+      "case_id": "PUB2-002",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "PyTorch",
+      "source_issue": 182560,
+      "source_url": "https://github.com/pytorch/pytorch/issues/182560",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "dependency_error",
+      "family_correct": false,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "missing_module:torch._C._distributed_c10d",
+      "combined_code_correct": false,
+      "detector_confidence": 0.99,
+      "detector_reason": "Dependency or import failure detected from exception evidence.",
+      "label_confidence": "medium",
+      "label_basis": "PyTorch collaborator supplied a narrowed multi-threaded reproducer and described partially registered C-extension state.",
+      "source_resolution": "Collaborator narrowed reproduction to concurrent imports while torch._C is partially initialized; issue remains an edge-case investigation."
+    },
+    {
+      "case_id": "PUB2-003",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "scikit-learn",
+      "source_issue": 25073,
+      "source_url": "https://github.com/scikit-learn/scikit-learn/issues/25073",
+      "reference_failure_family": "data_quality",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": false,
+      "reference_root_cause_code": "invalid_feature_types",
+      "conditional_predicted_code": "unclassified_data_quality",
+      "conditional_code_correct": false,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": false,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Reproducible LogisticRegression fit failure, exact traceback and linked fix PR #25089.",
+      "source_resolution": "Closed with linked PR #25089."
+    },
+    {
+      "case_id": "PUB2-004",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "scikit-learn",
+      "source_issue": 17675,
+      "source_url": "https://github.com/scikit-learn/scikit-learn/issues/17675",
+      "reference_failure_family": "data_quality",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": false,
+      "reference_root_cause_code": "invalid_feature_types",
+      "conditional_predicted_code": "unclassified_data_quality",
+      "conditional_code_correct": false,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": false,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Minimal reproducer, contributor explanation and later member verification that sample works in 1.7.",
+      "source_resolution": "A scikit-learn member verified the original example worked in 1.7 and closed the issue as completed."
+    },
+    {
+      "case_id": "PUB2-005",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "scikit-learn",
+      "source_issue": 29355,
+      "source_url": "https://github.com/scikit-learn/scikit-learn/issues/29355",
+      "reference_failure_family": "schema_change",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": false,
+      "reference_root_cause_code": "invalid_model_configuration",
+      "conditional_predicted_code": "schema_mismatch",
+      "conditional_code_correct": false,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": false,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Reproducer, exact traceback, scikit-learn member comments and linked fix PR #29451.",
+      "source_resolution": "Closed with linked PR #29451."
+    },
+    {
+      "case_id": "PUB2-006",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "Keras",
+      "source_issue": 19303,
+      "source_url": "https://github.com/keras-team/keras/issues/19303",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": true,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": true,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Minimal reproducer, exact traceback, collaborator confirmation that the fix was at HEAD, and reference commit dca1d8a.",
+      "source_resolution": "Keras collaborator said the issue was fixed at HEAD; issue activity identifies reference commit dca1d8a."
+    },
+    {
+      "case_id": "PUB2-007",
+      "cohort": "newly_added",
+      "include_primary_metrics": true,
+      "source_project": "Apache Arrow",
+      "source_issue": 50503,
+      "source_url": "https://github.com/apache/arrow/issues/50503",
+      "reference_failure_family": "unknown_runtime_failure",
+      "predicted_failure_family": "unknown_runtime_failure",
+      "family_correct": true,
+      "reference_root_cause_code": "unknown",
+      "conditional_predicted_code": "unknown",
+      "conditional_code_correct": true,
+      "combined_predicted_code": "unknown",
+      "combined_code_correct": true,
+      "detector_confidence": 0.4,
+      "detector_reason": "Runtime failure detected, but evidence does not support a known family.",
+      "label_confidence": "high",
+      "label_basis": "Version/platform-pinned reproducer, same-file cross-version/CPU comparisons, independent contributor reproduction, and contributor verification of a candidate wheel fix.",
+      "source_resolution": "A contributor verified that a candidate wheel read the Graviton3 repro correctly, resolving both the segfault and wrong-value manifestations; do not claim a released patch version unless separately confirmed."
+    }
+  ],
+  "diagnostic_only_cases": [
+    {
+      "case_id": "DIAG-29856",
+      "source_project": "scikit-learn",
+      "source_repository": "scikit-learn/scikit-learn",
+      "source_issue": 29856,
+      "source_url": "https://github.com/scikit-learn/scikit-learn/issues/29856",
+      "exception_type": "ValueError",
+      "evidence_text": "ValueError: Input X contains NaN. ClassifierChain does not accept missing values encoded as NaN natively.",
+      "runtime_stage": "model_training",
+      "why_not_scored": "Issue remains open and asks whether this is intended behavior; a contributor suggested wrapper validation changes, but no confirmed resolution exists."
+    }
+  ],
+  "out_of_scope_non_exception_events": [
+    {
+      "case_id": "SILENT-MLFLOW-22596",
+      "source_project": "MLflow",
+      "source_issue": 22596,
+      "source_url": "https://github.com/mlflow/mlflow/issues/22596",
+      "family_hypothesis": "dependency_error",
+      "evidence": "ERROR: Cannot install torch==2.7.1 because these package versions have conflicting dependencies. ERROR: ResolutionImpossible.",
+      "reason": "Resolver diagnostics/warnings, not a clear thrown exception object consumed by FailureDetector.detect().",
+      "source_status": "closed completed in PR #22615"
+    },
+    {
+      "case_id": "SILENT-TFLITE-120306",
+      "source_project": "TensorFlow Lite",
+      "source_issue": 120306,
+      "source_url": "https://github.com/tensorflow/tensorflow/issues/120306",
+      "family_hypothesis": "data_quality",
+      "evidence": "For NaN input, eager Keras preserves NaN but converted TFLite SIGN returns 0.",
+      "reason": "Silent semantic output mismatch without a thrown exception; requires output invariants to detect.",
+      "source_status": "closed completed; fixed in #121121"
+    },
+    {
+      "case_id": "SILENT-XLA-TOPK-119438",
+      "source_project": "TensorFlow XLA",
+      "source_issue": 119438,
+      "source_url": "https://github.com/tensorflow/tensorflow/issues/119438",
+      "family_hypothesis": "unknown_runtime_failure",
+      "evidence": "For [1., 2., 3., NaN], eager tf.nn.top_k returns [3., 2., 1.] while XLA returns [NaN, 3., 2.].",
+      "reason": "Numerical semantic discrepancy without exception; version-sensitive development-build report.",
+      "source_status": "open"
+    },
+    {
+      "case_id": "SILENT-PYTORCH-LINEAR-81659",
+      "source_project": "PyTorch",
+      "source_issue": 81659,
+      "source_url": "https://github.com/pytorch/pytorch/issues/81659",
+      "family_hypothesis": "schema_change",
+      "evidence": "On CUDA, nn.Linear accepted input shapes that did not fit in_features and returned an output, whereas CPU raised a shape error.",
+      "reason": "Silent invalid-input acceptance on CUDA; outside exception-only detector scope.",
+      "source_status": "closed completed; collaborator says fixed in 1.9.1"
+    },
+    {
+      "case_id": "SILENT-ARROW-GRAVITON-50503",
+      "source_project": "Apache Arrow",
+      "source_issue": 50503,
+      "source_url": "https://github.com/apache/arrow/issues/50503",
+      "failure_family_hypothesis": "unknown_runtime_failure",
+      "evidence": "On Graviton3 with pyarrow 25.0.0, a 300-element dictionary-encoded Parquet column was read back with only 84 unique values; the same data returned all 300 values with ARROW_USER_SIMD_LEVEL=NONE and pyarrow 24.0.0.",
+      "reason": "Silent data corruption manifestation of the same architecture-specific dictionary decoder regression. This is an output-invariant/round-trip correctness failure and is not passed to the exception-only detector.",
+      "source_status": "closed_candidate_wheel_verified_by_contributor",
+      "related_scored_case_id": "PUB2-007"
+    }
+  ],
+  "limitations": [
+    "This is not an independent or blind benchmark. The assistant has seen the implementation and V1 outputs.",
+    "Labels are assistant source-grounded judgments; no human annotation, adjudication, Cohen kappa or inter-rater agreement exists.",
+    "The 11-case primary set is small and purposively selected; it is not a probability sample.",
+    "Six scored cases overlap with V1; report legacy and new-only metrics separately.",
+    "The five new cases are not independent of the previously assistant-assisted candidate pool.",
+    "Source status varies; some incidents have closed fixes, others have diagnosis but not definitive resolution.",
+    "Some source causes do not map cleanly into the four-family taxonomy; unknown_runtime_failure is retained where appropriate.",
+    "Silent output discrepancies are out of scope for an exception-driven detector and reported separately.",
+    "Any Wilson intervals are descriptive only."
+  ],
+  "interpretation": "Assistant-curated, post-hoc, source-grounded diagnostic evaluation. Not independent, not blinded and not human-annotated. Legacy V1 overlap and newly added metrics are separate. Silent/non-exception correctness failures are excluded from exception-based metrics.",
+  "human_annotation": "not performed",
+  "cohen_kappa": null
+}

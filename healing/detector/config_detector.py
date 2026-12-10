@@ -1,12 +1,7 @@
-def is_configuration_failure(exception):
-    message = str(exception).lower()
-    exception_type = type(exception).__name__
+"""Compatibility helper backed by the canonical failure detector."""
 
-    return (
-        exception_type == "InvalidParameterError"
-        or "invalid parameter" in message
-        or (
-            "parameter" in message
-            and "must be" in message
-        )
-    )
+from .failure_detector import FailureDetector
+
+
+def is_configuration_failure(exception):
+    return FailureDetector().detect(exception, {})["failure_type"] == "configuration_error"

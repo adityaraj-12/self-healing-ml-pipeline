@@ -24,9 +24,24 @@ def enforce_repair_policy(candidate):
             f"for failure type {failure_type!r}."
         )
 
-    # Approval is determined by system policy, not the LLM.
+    # Preserve the proposal's review request, but independently
+    # recompute the mandatory system-policy requirement.
+    generator_requested = candidate.get(
+        "generator_requests_human_review",
+        candidate.get("requires_human_approval", False),
+    )
+
+    if not isinstance(generator_requested, bool):
+        raise ValueError(
+            "Generator review request must be a boolean."
+        )
+
+    policy_required = failure_type == "dependency_error"
+
+    candidate["generator_requests_human_review"] = generator_requested
+    candidate["policy_requires_human_approval"] = policy_required
     candidate["requires_human_approval"] = (
-        failure_type == "dependency_error"
+        generator_requested or policy_required
     )
 
     candidate["status"] = "proposed"

@@ -1,0 +1,405 @@
+{
+  "dataset_id": "failure_family_regression_v2",
+  "dataset_version": "2.0.0",
+  "purpose": "Developer-authored regression testing for conservative failure-family classification and evidence-aware abstention.",
+  "selection_note": "Contains 34 inherited V1 cases, including three revised ambiguous-import expectations, and 21 newly authored V2 cases. This is not an independent, blind, or external benchmark.",
+  "provenance": {
+    "inherited_v1_cases": 34,
+    "new_v2_cases": 21,
+    "revised_expectations": {
+      "dependency_cannot_import_name": "unknown_runtime_failure",
+      "dependency_dll_load": "unknown_runtime_failure",
+      "dependency_import_failed": "unknown_runtime_failure"
+    },
+    "external_annotation": false,
+    "independent_annotation": false
+  },
+  "cases": [
+    {
+      "case_id": "schema_explicit_mismatch",
+      "exception_type": "ValueError",
+      "message": "Schema mismatch: expected 30 feature columns but received 29",
+      "stage": "feature_validation",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_missing_unexpected",
+      "exception_type": "ValueError",
+      "message": "Schema mismatch | missing=['mean radius'] | unexpected=['radius_mean']",
+      "stage": "preprocessing",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_column_not_found",
+      "exception_type": "ValueError",
+      "message": "Column patient_age not found in the input frame",
+      "stage": "feature_validation",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_feature_names_fit",
+      "exception_type": "ValueError",
+      "message": "Feature names must match those that were passed during fit",
+      "stage": "model_inference",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_keyerror_feature",
+      "exception_type": "KeyError",
+      "message": "'feature_17'",
+      "stage": "feature_validation",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_column_absent",
+      "exception_type": "ValueError",
+      "message": "Input columns are missing: ['x3']",
+      "stage": "data_preparation",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "data_nan",
+      "exception_type": "ValueError",
+      "message": "Input contains NaN values",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_null",
+      "exception_type": "ValueError",
+      "message": "Feature matrix contains null values",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_positive_infinity",
+      "exception_type": "ValueError",
+      "message": "Positive infinity found in numeric feature block",
+      "stage": "feature_validation",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_nonfinite",
+      "exception_type": "ValueError",
+      "message": "Feature values must be finite; non-finite value encountered",
+      "stage": "feature_validation",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_object_dtype",
+      "exception_type": "TypeError",
+      "message": "Input has object dtype where numeric features are required",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_parse_float",
+      "exception_type": "ValueError",
+      "message": "Could not convert string to float: 'unknown'",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_incompatible_dtype",
+      "exception_type": "TypeError",
+      "message": "Incompatible dtype when assigning values to numeric feature",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_string_numeric",
+      "exception_type": "ValueError",
+      "message": "String values were found where numeric data is expected",
+      "stage": "data_ingestion",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "config_invalid_parameter_exception",
+      "exception_type": "InvalidParameterError",
+      "message": "The 'C' parameter of LogisticRegression must be a positive float",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_invalid_parameter_phrase",
+      "exception_type": "ValueError",
+      "message": "Invalid parameter C for estimator",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_parameter_must",
+      "exception_type": "ValueError",
+      "message": "The 'solver' parameter must be one of {'lbfgs', 'liblinear'}",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_unexpected_kwarg",
+      "exception_type": "TypeError",
+      "message": "__init__() got an unexpected keyword argument 'warm_start_mode'",
+      "stage": "model_initialization",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_unsupported_parameter",
+      "exception_type": "ValueError",
+      "message": "Unsupported parameter 'max_leaves' in this estimator",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_invalid_configuration",
+      "exception_type": "ValueError",
+      "message": "Invalid configuration: n_estimators cannot be zero",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "dependency_module_not_found",
+      "exception_type": "ModuleNotFoundError",
+      "message": "No module named 'feature_store_client'",
+      "stage": "initialization",
+      "expected": "dependency_error"
+    },
+    {
+      "case_id": "dependency_cannot_import_name",
+      "exception_type": "ImportError",
+      "message": "cannot import name 'PipelineClient' from 'ml_pipeline_sdk'",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "dependency_dll_load",
+      "exception_type": "ImportError",
+      "message": "DLL load failed while importing _native_ops",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "dependency_shared_object",
+      "exception_type": "OSError",
+      "message": "libcustom_runtime.so: shared object file not found",
+      "stage": "model_loading",
+      "expected": "dependency_error"
+    },
+    {
+      "case_id": "dependency_version_conflict",
+      "exception_type": "RuntimeError",
+      "message": "Dependency conflict: installed library version is incompatible",
+      "stage": "initialization",
+      "expected": "dependency_error"
+    },
+    {
+      "case_id": "dependency_import_failed",
+      "exception_type": "ImportError",
+      "message": "Failed to import optional runtime extension",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_model_artifact_missing",
+      "exception_type": "FileNotFoundError",
+      "message": "Model artifact file not found at configured path",
+      "stage": "model_loading",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_artifact_keyerror",
+      "exception_type": "KeyError",
+      "message": "'artifact_id'",
+      "stage": "artifact_verification",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_permission",
+      "exception_type": "PermissionError",
+      "message": "Permission denied while reading model metadata",
+      "stage": "model_loading",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_timeout",
+      "exception_type": "TimeoutError",
+      "message": "Remote request timed out after 30 seconds",
+      "stage": "data_loading",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_memory",
+      "exception_type": "MemoryError",
+      "message": "Unable to allocate working array",
+      "stage": "model_training",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_child_process",
+      "exception_type": "RuntimeError",
+      "message": "Child process exited with signal 9 before returning a result",
+      "stage": "model_training",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_json",
+      "exception_type": "JSONDecodeError",
+      "message": "Malformed JSON in external metadata response",
+      "stage": "data_loading",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "unknown_connection",
+      "exception_type": "ConnectionError",
+      "message": "Connection refused by upstream service",
+      "stage": "data_loading",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "dependency_v2_top_level_missing",
+      "exception_type": "ModuleNotFoundError",
+      "message": "No module named 'native_accel_v2'",
+      "stage": "initialization",
+      "expected": "dependency_error"
+    },
+    {
+      "case_id": "dependency_v2_shared_object",
+      "exception_type": "OSError",
+      "message": "libnative_runtime.so: cannot open shared object file: No such file or directory",
+      "stage": "model_loading",
+      "expected": "dependency_error"
+    },
+    {
+      "case_id": "dependency_v2_version_conflict",
+      "exception_type": "RuntimeError",
+      "message": "Dependency conflict: installed library version is incompatible",
+      "stage": "initialization",
+      "expected": "dependency_error"
+    },
+    {
+      "case_id": "import_v2_nested_module_ambiguous",
+      "exception_type": "ModuleNotFoundError",
+      "message": "No module named 'package_v2.internal_extension'",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "import_v2_relative_without_parent",
+      "exception_type": "ImportError",
+      "message": "attempted relative import with no known parent package",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "import_v2_circular_partial",
+      "exception_type": "ImportError",
+      "message": "partially initialized module 'engine' most likely due to a circular import",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "import_v2_not_package",
+      "exception_type": "ModuleNotFoundError",
+      "message": "No module named 'engine.child'; 'engine' is not a package",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "import_v2_namespace_package",
+      "exception_type": "ImportError",
+      "message": "namespace package import resolution is ambiguous",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "import_v2_concurrent_import",
+      "exception_type": "ImportError",
+      "message": "Import failed during concurrent thread initialization while import lock was held",
+      "stage": "initialization",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "import_v2_abi_mismatch",
+      "exception_type": "ImportError",
+      "message": "ABI mismatch: incompatible extension binary",
+      "stage": "model_loading",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "schema_v2_feature_count_mismatch",
+      "exception_type": "ValueError",
+      "message": "X has 29 features, but estimator is expecting 30",
+      "stage": "model_inference",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_v2_feature_dimension_mismatch",
+      "exception_type": "ValueError",
+      "message": "Feature dimension mismatch detected for model input",
+      "stage": "feature_validation",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "schema_v2_expected_input_shape",
+      "exception_type": "ValueError",
+      "message": "Expected input shape with 29 feature columns; received 30",
+      "stage": "model_inference",
+      "expected": "schema_change"
+    },
+    {
+      "case_id": "data_v2_nullable_target",
+      "exception_type": "ValueError",
+      "message": "Nullable target encountered: target contains missing labels",
+      "stage": "model_training",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_v2_pd_na_ambiguous",
+      "exception_type": "TypeError",
+      "message": "pd.NA encountered while evaluating target mask",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_v2_natype",
+      "exception_type": "TypeError",
+      "message": "Expected NAType while coercing target column",
+      "stage": "preprocessing",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "data_v2_target_null",
+      "exception_type": "ValueError",
+      "message": "Target contains null values after label alignment",
+      "stage": "model_training",
+      "expected": "data_quality"
+    },
+    {
+      "case_id": "unknown_v2_generic_keyerror",
+      "exception_type": "KeyError",
+      "message": "'request_id'",
+      "stage": "artifact_verification",
+      "expected": "unknown_runtime_failure"
+    },
+    {
+      "case_id": "config_v2_unexpected_keyword",
+      "exception_type": "TypeError",
+      "message": "fit() got an unexpected keyword argument 'warm_start_mode'",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_v2_unknown_parameter",
+      "exception_type": "ValueError",
+      "message": "Unknown parameter 'max_depth_extra'",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    },
+    {
+      "case_id": "config_v2_unsupported_option",
+      "exception_type": "ValueError",
+      "message": "Invalid configuration: unsupported optimizer option",
+      "stage": "model_training",
+      "expected": "configuration_error"
+    }
+  ],
+  "detector_implementation_sha256": "de7acc07c8a6271afff19ab4e945a181c2b558507c08da502c787dbe89643c39"
+}

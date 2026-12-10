@@ -1,0 +1,154 @@
+{
+  "status": "SEALED_DO_NOT_SHARE_WITH_ANNOTATORS",
+  "protocol_id": "rca_blind_annotation_v1",
+  "source_dataset": "benchmarks/data/rca_public_source_posthoc_v2.json",
+  "source_dataset_sha256": "fa8a76b7613f6d6b415359bb92a579fd539f38c978acb98bc59ad172bc43aa78",
+  "source_dataset_status": "assistant_curated_posthoc_public_source_evaluation",
+  "warning": "Contains prior assistant-curated reference labels and root-cause descriptions. Do not distribute before both independent annotations are submitted and locked.",
+  "case_mapping_and_legacy_labels": [
+    {
+      "blind_case_id": "BLIND-007",
+      "original_case_id": "PUB-001",
+      "legacy_reference_failure_family": "dependency_error",
+      "legacy_reference_root_cause_code": "missing_module:torch.distributed.checkpoint.format_utils",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Issue traceback and reporter-confirmed upgrade resolution.",
+      "legacy_source_root_cause": "Installed PyTorch did not expose the checkpoint submodule required by the Transformers/Accelerate import path; upgrading PyTorch resolved the report.",
+      "legacy_source_resolution": "Contributor suggested upgrading PyTorch; reporter confirmed the upgrade resolved the error.",
+      "legacy_notes": "Retained from V1 for longitudinal comparison; not a new case."
+    },
+    {
+      "blind_case_id": "BLIND-012",
+      "original_case_id": "PUB-002",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Issue reproduction and contributor code-level root-cause explanation.",
+      "legacy_source_root_cause": "A dot in the model directory name was used unsanitized in a generated dynamic-module namespace, breaking relative-import resolution. The current taxonomy has no specific namespace code.",
+      "legacy_source_resolution": "Contributor explained root cause and proposed sanitization fix; issue state is not treated as proof of a merged fix.",
+      "legacy_notes": "Retained from V1; source cause is known, taxonomy mapping deliberately unknown."
+    },
+    {
+      "blind_case_id": "BLIND-010",
+      "original_case_id": "PUB-003",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Project-collaborator root-cause explanation.",
+      "legacy_source_root_cause": "The current working directory contains the PyTorch source tree and shadows the installed torch package; this is not evidence of a missing installed dependency.",
+      "legacy_source_resolution": "Collaborator attributed failure to running Python from the PyTorch source directory, which shadows the installed package.",
+      "legacy_notes": "Retained from V1; important false-positive test for ModuleNotFoundError-as-dependency."
+    },
+    {
+      "blind_case_id": "BLIND-004",
+      "original_case_id": "PUB-004",
+      "legacy_reference_failure_family": "data_quality",
+      "legacy_reference_root_cause_code": "invalid_feature_types",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Arrow member diagnosis and documented workaround.",
+      "legacy_source_root_cause": "The object column contained Python UUID objects that the Arrow type-inference/conversion path did not support in that context.",
+      "legacy_source_resolution": "Arrow member confirmed UUID values were unsupported in the relevant inference path and suggested converting UUIDs to bytes; issue later linked to a PR.",
+      "legacy_notes": "Retained from V1; placeholder <value> redacts the concrete UUID but preserves type failure."
+    },
+    {
+      "blind_case_id": "BLIND-002",
+      "original_case_id": "PUB-005",
+      "legacy_reference_failure_family": "configuration_error",
+      "legacy_reference_root_cause_code": "invalid_parameter:input_length",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Project-contributor API explanation.",
+      "legacy_source_root_cause": "The model configuration uses input_length, an argument removed from the Keras 3 Embedding API.",
+      "legacy_source_resolution": "Contributor explained input_length is no longer an argument to Embedding in Keras 3; compatibility/configuration incident, not necessarily a framework defect.",
+      "legacy_notes": "Retained from V1; API/configuration compatibility, not a library bug."
+    },
+    {
+      "blind_case_id": "BLIND-006",
+      "original_case_id": "PUB-006",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "medium",
+      "legacy_label_basis": "Collaborator reproduced on Keras 3.11.0 and traced to compute_output_shape; resolution history not definitive.",
+      "legacy_source_root_cause": "A Rescaling layer output-shape inference change caused the graph to infer one channel while pretrained weights expected three. Taxonomy has no dedicated framework shape-inference regression code.",
+      "legacy_source_resolution": "Collaborator traced shape error to a Rescaling.compute_output_shape change; later stale/completed activity and workarounds mean no clean fix confirmation.",
+      "legacy_notes": "Retained from V1; do not treat as a clearly fixed defect."
+    },
+    {
+      "blind_case_id": "BLIND-011",
+      "original_case_id": "PUB2-001",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Detailed production incident description, stack trace and explicit root-cause narrative.",
+      "legacy_source_root_cause": "An edge worker forks from a multi-threaded parent. The child inherits inconsistent import-lock/sys.modules state and fails importing modules that exist on disk.",
+      "legacy_source_resolution": "Describes production failure mechanism and proposed subprocess correction; do not infer merged resolution from status alone.",
+      "legacy_notes": "New post-hoc case. Exception class alone suggests missing dependency, but source identifies corrupted process/import state."
+    },
+    {
+      "blind_case_id": "BLIND-001",
+      "original_case_id": "PUB2-002",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "medium",
+      "legacy_label_basis": "PyTorch collaborator supplied a narrowed multi-threaded reproducer and described partially registered C-extension state.",
+      "legacy_source_root_cause": "Concurrent imports can observe torch._C in sys.modules before its extension submodules are fully registered; this is a module-initialization race, not a missing installed package.",
+      "legacy_source_resolution": "Collaborator narrowed reproduction to concurrent imports while torch._C is partially initialized; issue remains an edge-case investigation.",
+      "legacy_notes": "New post-hoc case; issue remains open and tagged as an edge case."
+    },
+    {
+      "blind_case_id": "BLIND-005",
+      "original_case_id": "PUB2-003",
+      "legacy_reference_failure_family": "data_quality",
+      "legacy_reference_root_cause_code": "invalid_feature_types",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Reproducible LogisticRegression fit failure, exact traceback and linked fix PR #25089.",
+      "legacy_source_root_cause": "Pandas convert_dtypes produced nullable Int64 target dtype. Classifier target-type handling did not accept this extension dtype in the reported version.",
+      "legacy_source_resolution": "Closed with linked PR #25089.",
+      "legacy_notes": "New post-hoc case; data-target dtype incompatibility."
+    },
+    {
+      "blind_case_id": "BLIND-013",
+      "original_case_id": "PUB2-004",
+      "legacy_reference_failure_family": "data_quality",
+      "legacy_reference_root_cause_code": "invalid_feature_types",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Minimal reproducer, contributor explanation and later member verification that sample works in 1.7.",
+      "legacy_source_root_cause": "The pandas nullable Boolean extension dtype was converted to object during target type inspection, causing classification target rejection in older scikit-learn versions.",
+      "legacy_source_resolution": "A scikit-learn member verified the original example worked in 1.7 and closed the issue as completed.",
+      "legacy_notes": "New post-hoc case; related broadly to PUB2-003 but different extension dtype and issue."
+    },
+    {
+      "blind_case_id": "BLIND-008",
+      "original_case_id": "PUB2-005",
+      "legacy_reference_failure_family": "schema_change",
+      "legacy_reference_root_cause_code": "invalid_model_configuration",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Reproducer, exact traceback, scikit-learn member comments and linked fix PR #29451.",
+      "legacy_source_root_cause": "IterativeImputer drops all-empty features when keep_empty_features is false, reducing feature count while array-valued min_value/max_value constraints retain the original length.",
+      "legacy_source_resolution": "Closed with linked PR #29451.",
+      "legacy_notes": "New post-hoc case; schema_change reflects changed feature dimension vs array-valued bounds."
+    },
+    {
+      "blind_case_id": "BLIND-009",
+      "original_case_id": "PUB2-006",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Minimal reproducer, exact traceback, collaborator confirmation that the fix was at HEAD, and reference commit dca1d8a.",
+      "legacy_source_root_cause": "With symbolic Keras Inputs and return_attention_scores=True, MultiHeadAttention.__call__ did not construct/return the output tuple correctly, so unpacking attempted to iterate a symbolic KerasTensor.",
+      "legacy_source_resolution": "Keras collaborator said the issue was fixed at HEAD; issue activity identifies reference commit dca1d8a.",
+      "legacy_notes": "New post-hoc case; framework symbolic model-construction failure, not invalid user configuration."
+    },
+    {
+      "blind_case_id": "BLIND-003",
+      "original_case_id": "PUB2-007",
+      "legacy_reference_failure_family": "unknown_runtime_failure",
+      "legacy_reference_root_cause_code": "unknown",
+      "legacy_label_confidence": "high",
+      "legacy_label_basis": "Version/platform-pinned reproducer, same-file cross-version/CPU comparisons, independent contributor reproduction, and contributor verification of a candidate wheel fix.",
+      "legacy_source_root_cause": "PyArrow 25.0.0's aarch64 dictionary-index decoding path failed on Graviton3/Neoverse V1 under the reported build/runtime conditions. Evidence points to an SVE/SIMD-dispatched decoder path; the taxonomy has no architecture-specific native decoder regression code.",
+      "legacy_source_resolution": "A contributor verified that a candidate wheel read the Graviton3 repro correctly, resolving both the segfault and wrong-value manifestations; do not claim a released patch version unless separately confirmed.",
+      "legacy_notes": "New post-hoc case. Primary scored manifestation is the thrown ArrowInvalid. Same issue also records silent wrong decoded values; that manifestation is listed separately as a detector-coverage gap."
+    }
+  ],
+  "created_at_utc": "2026-11-02T15:55:23.007381+00:00"
+}

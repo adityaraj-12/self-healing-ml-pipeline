@@ -427,7 +427,15 @@ def run_pipeline(failure_type=None, case_id=None, repeat_index=0, auto_heal=Fals
             print("\nStarting automated healing workflow...")
 
             try:
-                healing_result = HealingOrchestrator().run(
+                from healing.approval.approval_store import ApprovalStore
+
+                approval_store = ApprovalStore(
+                    "artifacts/approvals/events.jsonl"
+                )
+
+                healing_result = HealingOrchestrator(
+                    approval_store=approval_store,
+                ).run(
                     incident,
                     rca_result=rca_result,
                 )

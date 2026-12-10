@@ -11,10 +11,23 @@ DATA_PATH = ROOT / "benchmarks" / "data" / "failure_family_regression_v1.json"
 FIXTURE = json.loads(DATA_PATH.read_text(encoding="utf-8"))
 
 
+# The V1 fixture is retained unchanged as historical evidence.
+# These three generic import cases do not establish a missing dependency under
+# the conservative V2 policy, so their V2 interpretation is unknown/abstained.
+V2_CONSERVATIVE_OVERRIDES = {
+    "dependency_cannot_import_name": "unknown_runtime_failure",
+    "dependency_dll_load": "unknown_runtime_failure",
+    "dependency_import_failed": "unknown_runtime_failure",
+}
+
+
 @pytest.mark.parametrize("case", FIXTURE["cases"], ids=lambda case: case["case_id"])
 def test_failure_family_regression_case(case):
     result = classify_case(FailureDetector(), case)
-    assert result["failure_type"] == case["expected"]
+    expected = V2_CONSERVATIVE_OVERRIDES.get(
+        case["case_id"], case["expected"]
+    )
+    assert result["failure_type"] == expected
 
 
 def test_detector_does_not_use_injected_ground_truth_from_context():

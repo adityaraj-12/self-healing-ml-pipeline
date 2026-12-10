@@ -1,0 +1,15 @@
+{
+  "evaluation": "rca_public_source_posthoc_v2",
+  "reproduction_mode": "isolated_git_HEAD",
+  "git_commit": "02e7e99c7fcb963270ccfb433dce6a8774024ad6",
+  "frozen_implementation_hashes": {
+    "rule_based_rca_sha256": "00a0dc340102408c5a2dc0ff430c25691795f9b551197eefee49caf3131a6164",
+    "failure_detector_sha256": "48034d5eab01038512514dbadf6507e349281dc47d49c0ea50cb0dc0936b171e"
+  },
+  "dataset_sha256": "fa8a76b7613f6d6b415359bb92a579fd539f38c978acb98bc59ad172bc43aa78",
+  "runner_sha256": "a1e6d59f629f8560ab668cc4fce8e85b951c6a15a7e692bf5a21688a78f0740c",
+  "result_sha256": "6022abd699c52989e8768e0008b81f03a90f75daedb923af9522a8126e56d1f7",
+  "result_file": "rca_public_source_posthoc_v2_frozen_head_02e7e99_20261201.json",
+  "generated_at_utc": "2026-12-01T17:55:26.665202+00:00",
+  "runner_stdout": "{\n  \"report\": \"/Volumes/PortableSSD/Learning/M. Tech/Paper 2/self-healing-ml-pipeline-v17-upgrade/self-healing-ml-pipeline/research_artifacts/2026-12-01/rca_public_source_posthoc_v2_frozen_head_02e7e99_20261201.json\",\n  \"dataset_sha256\": \"fa8a76b7613f6d6b415359bb92a579fd539f38c978acb98bc59ad172bc43aa78\",\n  \"rule_hash_match\": true,\n  \"detector_hash_match\": true,\n  \"n_primary_scored\": 13,\n  \"n_legacy_v1_overlap\": 6,\n  \"n_newly_added_scored\": 7,\n  \"primary_family_accuracy\": 0.3077,\n  \"newly_added_family_accuracy\": 0.2857,\n  \"primary_joint_accuracy\": 0.3077,\n  \"newly_added_joint_accuracy\": 0.2857,\n  \"diagnostic_only_not_scored\": 1,\n  \"non_exception_events_out_of_scope\": 5,\n  \"human_annotation\": \"not performed; assistant source-grounded labels\"\n}\n"
+}
